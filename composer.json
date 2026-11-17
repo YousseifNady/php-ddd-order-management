@@ -1,0 +1,17 @@
+{
+    "name": "mine/php",
+    "autoload": {
+        "psr-4": {
+            "Mine\\Php\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Yousseif Nady",
+            "email": "yousseifnady59@gmail.com"
+        }
+    ],
+    "require": {
+        "symfony/uid": "^8.1"
+    }
+}
