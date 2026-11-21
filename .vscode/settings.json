@@ -1,0 +1,19 @@
+{
+    "editor.inlineSuggest.enabled": false,
+
+    "editor.quickSuggestions": {
+        "other": "off",
+        "comments": "off",
+        "strings": "off"
+    },
+
+    "editor.suggestOnTriggerCharacters": false,
+    "editor.wordBasedSuggestions": "off",
+    "editor.suggest.showWords": false,
+
+    "editor.acceptSuggestionOnCommitCharacter": false,
+    "editor.acceptSuggestionOnEnter": "off",
+
+    "editor.multiCursorModifier": "alt",
+    "editor.gotoLocation.multipleDefinitions": "goto"
+}

@@ -2,7 +2,7 @@
     "name": "mine/php",
     "autoload": {
         "psr-4": {
-            "Mine\\Php\\": "src/"
+            "Src\\": "src/"
         }
     },
     "authors": [
