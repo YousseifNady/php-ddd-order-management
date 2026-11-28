@@ -1,0 +1,26 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Src\Modules\Order\Infrastructure\Notifications;
+
+use Src\Modules\Order\Application\Ports\DomainEventPublisher;
+use Src\Modules\Order\Domain\Events\OrderPlaced;
+
+final class EmailOrderPlacedNotifier implements DomainEventPublisher
+{
+    /** @param list<object> $events */
+    public function publish(array $events): void
+    {
+        foreach ($events as $event) {
+            if ($event instanceof OrderPlaced) {
+                $this->notify($event);
+            }
+        }
+    }
+
+    private function notify(OrderPlaced $event): void
+    {
+        // Email sending integration goes here.
+    }
+}
