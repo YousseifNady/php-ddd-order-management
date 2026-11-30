@@ -7,6 +7,7 @@ namespace Src\Modules\Order\Domain\Events;
 use DateTimeImmutable;
 use Src\Modules\Order\Domain\ValueObjects\Id\OrderId;
 use Src\Shared\Domain\ValueObjects\Money\Money;
+use Src\Modules\Order\Domain\Dtos\OrderLineView;
 
 final readonly class OrderPlaced
 {

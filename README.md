@@ -24,7 +24,10 @@ A tactical **Domain-Driven Design (DDD)** learning exercise in PHP 8.4, modeling
 ├── .vscode/
 │   └── settings.json                   # Optional VS Code settings (disables autocomplete for manual practice)
 ├── bin/
-│   └── place-order.php                 # Runnable CLI demo executing the PlaceOrder flow
+│   ├── place-empty-order.php           # Guard check: rejects placing an order with no lines
+│   ├── place-order-not-found.php       # Lookup scenario: querying a non-existent order ID
+│   ├── place-order-twice.php           # Guard check: rejects placing an already placed order
+│   └── place-order.php                 # Happy path CLI demo executing the PlaceOrder flow
 ├── docs/                               # Exercise notes & design summaries
 └── src/
     ├── Modules/
@@ -128,15 +131,25 @@ cd php-ddd-order-management
 composer install
 ```
 
-### Run the Demo
+### Run the Demos
 
-Execute the CLI scenario in [`bin/place-order.php`](bin/place-order.php):
+Several runnable CLI scenarios are available under `bin/`:
+
+| Script | Scenario |
+|---|---|
+| [`bin/place-order.php`](bin/place-order.php) | Happy path — creates a draft order with a line item and executes `PlaceOrderUseCase` |
+| [`bin/place-empty-order.php`](bin/place-empty-order.php) | Guard check — attempts to place an empty order and catches `InvalidOrderStateException` |
+| [`bin/place-order-not-found.php`](bin/place-order-not-found.php) | Missing order — queries `InMemoryOrderRepository` for an unsaved `OrderId` |
+| [`bin/place-order-twice.php`](bin/place-order-twice.php) | State transition guard — places an order once, then attempts to place it a second time |
 
 ```bash
 php bin/place-order.php
+php bin/place-empty-order.php
+php bin/place-order-not-found.php
+php bin/place-order-twice.php
 ```
 
-Sample output:
+Sample output (`php bin/place-order.php`):
 
 ```text
 Order status before placing: draft
