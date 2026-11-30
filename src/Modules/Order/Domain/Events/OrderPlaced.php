@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Src\Modules\Order\Domain\Events;
 
 use DateTimeImmutable;
-use Src\Modules\Order\Domain\ValueObjects\OrderId\OrderId;
+use Src\Modules\Order\Domain\ValueObjects\Id\OrderId;
 use Src\Shared\Domain\ValueObjects\Money\Money;
 
 final readonly class OrderPlaced

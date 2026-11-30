@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Src\Modules\Order\Domain\Repositories;
 
 use Src\Modules\Order\Domain\Entities\Order;
-use Src\Modules\Order\Domain\ValueObjects\OrderId\OrderId;
+use Src\Modules\Order\Domain\ValueObjects\Id\OrderId;
 
 interface OrderRepository
 {

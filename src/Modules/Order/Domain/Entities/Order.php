@@ -10,8 +10,8 @@ use Src\Modules\Order\Domain\Enums\OrderStatus;
 use Src\Modules\Order\Domain\Events\OrderPlaced;
 use Src\Modules\Order\Domain\Exceptions\InvalidOrderException;
 use Src\Modules\Order\Domain\Exceptions\InvalidOrderStateException;
-use Src\Modules\Order\Domain\ValueObjects\OrderId\OrderId;
-use Src\Modules\Order\Domain\ValueObjects\OrderLineId\OrderLineId;
+use Src\Modules\Order\Domain\ValueObjects\Id\OrderId;
+use Src\Modules\Order\Domain\ValueObjects\LineId\OrderLineId;
 use Src\Shared\Domain\ValueObjects\Money\Enums\Currency;
 use Src\Shared\Domain\ValueObjects\Money\Money;
 

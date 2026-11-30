@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Src\Modules\Order\Domain\Entities;
 
 use Src\Modules\Order\Domain\Exceptions\InvalidOrderLineException;
-use Src\Modules\Order\Domain\ValueObjects\OrderLineId\OrderLineId;
+use Src\Modules\Order\Domain\ValueObjects\LineId\OrderLineId;
 use Src\Shared\Domain\ValueObjects\Money\Money;
 
 final class OrderLine

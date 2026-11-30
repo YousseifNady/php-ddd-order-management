@@ -21,6 +21,11 @@ final class EmailOrderPlacedNotifier implements DomainEventPublisher
 
     private function notify(OrderPlaced $event): void
     {
-        // Email sending integration goes here.
+        echo sprintf(
+            '[Email Stub] Order %s placed at %s (%d line(s)).',
+            $event->orderId->value(),
+            $event->placedAt->format('Y-m-d h:i A'),
+            count($event->lines),
+        ) . PHP_EOL;
     }
 }

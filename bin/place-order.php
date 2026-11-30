@@ -1,0 +1,41 @@
+<?php
+
+declare(strict_types=1);
+
+require_once __DIR__ . '/../vendor/autoload.php';
+
+use Src\Modules\Order\Application\UseCases\PlaceOrderUseCase;
+use Src\Modules\Order\Domain\Entities\Order;
+use Src\Modules\Order\Domain\ValueObjects\Id\OrderId;
+use Src\Modules\Order\Infrastructure\Notifications\EmailOrderPlacedNotifier;
+use Src\Modules\Order\Infrastructure\Repositories\InMemoryOrderRepository;
+use Src\Shared\Domain\ValueObjects\Money\Enums\Currency;
+use Src\Shared\Domain\ValueObjects\Money\Money;
+use Symfony\Component\Uid\UuidV7;
+
+
+$orderId = OrderId::generate();
+$currency = Currency::EGP;
+$order = Order::create($orderId, $currency);
+
+$productId = UuidV7::generate();
+$unitPrice = Money::of($currency, 10);
+$order->addLine(
+    $productId,
+    2,
+    $unitPrice
+);
+
+$inMemoryOrderRepository = new InMemoryOrderRepository();
+
+$inMemoryOrderRepository->save($order);
+$existsOrder = $inMemoryOrderRepository->findById($order->id());
+echo 'Order status before placing: ' . $existsOrder->status()->value . PHP_EOL;
+
+$emailNotifier = new EmailOrderPlacedNotifier();
+
+$placeOrderUseCase = new PlaceOrderUseCase($inMemoryOrderRepository, $emailNotifier);
+
+$placeOrderUseCase->execute($orderId->value());
+
+echo 'Order status after placing:  ' . $existsOrder->status()->value . PHP_EOL;

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Src\Modules\Order\Domain\ValueObjects\OrderId;
+namespace Src\Modules\Order\Domain\ValueObjects\LineId;
 
-use Src\Modules\Order\Domain\ValueObjects\OrderId\Exceptions\InvalidOrderIdException;
+use Src\Modules\Order\Domain\ValueObjects\LineId\Exceptions\InvalidOrderLineIdException;
 use Symfony\Component\Uid\Uuid;
 use Symfony\Component\Uid\UuidV7;
 
-final readonly class OrderId
+final readonly class OrderLineId
 {
     private string $value;
 
@@ -29,7 +29,7 @@ final readonly class OrderId
         return new self($value);
     }
 
-    public function equals(OrderId $other): bool
+    public function equals(OrderLineId $other): bool
     {
         return $this->value === $other->value;
     }
@@ -42,7 +42,7 @@ final readonly class OrderId
     private function assertValueIsUuidV7(string $value): void
     {
         if (!Uuid::isValid($value) || !Uuid::fromString($value) instanceof UuidV7) {
-            throw InvalidOrderIdException::invalidUuidV7();
+            throw InvalidOrderLineIdException::invalidUuidV7();
         }
     }
 }

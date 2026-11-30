@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Src\Modules\Order\Application\Exceptions;
 
 use RuntimeException;
-use Src\Modules\Order\Domain\ValueObjects\OrderId\OrderId;
+use Src\Modules\Order\Domain\ValueObjects\Id\OrderId;
 
 final class OrderNotFoundException extends RuntimeException
 {

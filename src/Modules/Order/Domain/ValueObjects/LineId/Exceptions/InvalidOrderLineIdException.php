@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Src\Modules\Order\Domain\ValueObjects\OrderLineId\Exceptions;
+namespace Src\Modules\Order\Domain\ValueObjects\LineId\Exceptions;
 
 use InvalidArgumentException;
 

@@ -7,7 +7,7 @@ namespace Src\Modules\Order\Application\UseCases;
 use Src\Modules\Order\Application\Exceptions\OrderNotFoundException;
 use Src\Modules\Order\Application\Ports\DomainEventPublisher;
 use Src\Modules\Order\Domain\Repositories\OrderRepository;
-use Src\Modules\Order\Domain\ValueObjects\OrderId\OrderId;
+use Src\Modules\Order\Domain\ValueObjects\Id\OrderId;
 
 final class PlaceOrderUseCase
 {
