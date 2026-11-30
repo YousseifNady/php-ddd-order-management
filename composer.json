@@ -1,5 +1,8 @@
 {
-    "name": "mine/php",
+    "name": "yousseifnady/php-ddd-order-management",
+    "description": "Tactical DDD learning exercise in plain PHP 8.4",
+    "type": "project",
+    "license": "MIT",
     "autoload": {
         "psr-4": {
             "Src\\": "src/"

@@ -123,8 +123,8 @@ Located under `ValueObjects\Id` and `ValueObjects\LineId`, both wrap time-ordere
 ### Installation
 
 ```bash
-git clone https://github.com/YousseifNady/DDD-PHP.git
-cd DDD-PHP
+git clone https://github.com/YousseifNady/php-ddd-order-management.git
+cd php-ddd-order-management
 composer install
 ```
 
