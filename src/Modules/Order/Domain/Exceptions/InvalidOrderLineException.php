@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Src\Modules\Order\Domain\Exceptions;
 
 use InvalidArgumentException;
+use Src\Modules\Order\Domain\ValueObjects\Quantity\Quantity;
 
 final class InvalidOrderLineException extends InvalidArgumentException
 {
@@ -23,13 +24,8 @@ final class InvalidOrderLineException extends InvalidArgumentException
         return new self('Order line unit price must not be zero');
     }
 
-    public static function invalidQuantityChange(int $by): self
+    public static function invalidQuantityChange(Quantity $by): self
     {
-        return new self("Quantity change must be between 1 and 100, got {$by}.");
-    }
-
-    public static function emptyProductId(): self
-    {
-        return new self('Product id must not be empty.');
+        return new self("Quantity change must be between 0 and 100, got {$by->value()}.");
     }
 }

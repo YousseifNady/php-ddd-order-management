@@ -6,6 +6,7 @@ namespace Src\Modules\Order\Domain\Exceptions;
 
 use DomainException;
 use Src\Modules\Order\Domain\Enums\OrderStatus;
+use Src\Modules\Product\Domain\ValueObjects\Id\ProductId;
 
 final class InvalidOrderStateException extends DomainException
 {
@@ -30,10 +31,10 @@ final class InvalidOrderStateException extends DomainException
         return new self("Cannot transition order status from '{$from->value}' to '{$to->value}'.");
     }
 
-    public static function unitPriceMismatchForProduct(string $productId): self
+    public static function unitPriceMismatchForProduct(ProductId $productId): self
     {
         return new self(
-            "Cannot add product '{$productId}': an order line for this product already exists with a different unit price."
+            "Cannot add product '{$productId->value()}': an order line for this product already exists with a different unit price."
         );
     }
 

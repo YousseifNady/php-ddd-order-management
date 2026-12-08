@@ -11,7 +11,9 @@ use Src\Modules\Order\Domain\Events\OrderPlaced;
 use Src\Modules\Order\Domain\Exceptions\InvalidOrderException;
 use Src\Modules\Order\Domain\Exceptions\InvalidOrderStateException;
 use Src\Modules\Order\Domain\ValueObjects\Id\OrderId;
+use Src\Modules\Product\Domain\ValueObjects\Id\ProductId;
 use Src\Modules\Order\Domain\ValueObjects\LineId\OrderLineId;
+use Src\Modules\Order\Domain\ValueObjects\Quantity\Quantity;
 use Src\Shared\Domain\ValueObjects\Money\Enums\Currency;
 use Src\Shared\Domain\ValueObjects\Money\Money;
 
@@ -52,13 +54,14 @@ final class Order
     }
 
     public function addLine(
-        string $productId,
-        int $quantity,
+        ProductId $productId,
+        Quantity $quantity,
         Money $unitPrice
     ): void {
         $this->assertLinesAreEditable();
 
         $this->assertSameCurrency($unitPrice->currency());
+        $this->assertQuantityNotEqualZero($quantity);
 
         $existingLine = $this->findLineByProductId($productId);
 
@@ -160,18 +163,25 @@ final class Order
         return $total;
     }
 
-    public function increaseLineQuantity(OrderLineId $orderLineId, int $by): void
+    public function increaseLineQuantity(OrderLineId $orderLineId, Quantity $by): void
     {
         $this->assertLinesAreEditable();
+        $this->assertQuantityNotEqualZero($by);
 
         $this->getLineById($orderLineId)->increaseQuantity($by);
     }
 
-    public function decreaseLineQuantity(OrderLineId $orderLineId, int $by): void
+    public function decreaseLineQuantity(OrderLineId $orderLineId, Quantity $by): void
     {
         $this->assertLinesAreEditable();
+        $this->assertQuantityNotEqualZero($by);
 
-        $this->getLineById($orderLineId)->decreaseQuantity($by);
+        $orderLine = $this->getLineById($orderLineId);
+        $orderLine->decreaseQuantity($by);
+
+        if ($orderLine->quantity()->value() === 0) {
+            $this->removeLine($orderLineId);
+        }
     }
 
     /** @return list<OrderLineView> */
@@ -242,6 +252,13 @@ final class Order
         }
     }
 
+    private function assertQuantityNotEqualZero(Quantity $quantity)
+    {
+        if ($quantity->value() === 0) {
+            throw InvalidOrderException::quantityEqualZero($quantity);
+        }
+    }
+
     private function assertMaxLinesNotReached(): void
     {
         if (count($this->lines) >= self::MAX_LINE_COUNT) {
@@ -256,7 +273,7 @@ final class Order
         }
     }
 
-    private function findLineByProductId(string $productId): ?OrderLine
+    private function findLineByProductId(ProductId $productId): ?OrderLine
     {
         foreach ($this->lines as $line) {
             if ($line->hasProductId($productId)) {
